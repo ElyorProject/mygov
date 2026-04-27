@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY.GOV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #003580 0%, #0057b8 60%, #1a75d2 100%);
+      padding: 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg { width: 32px; height: 32px; }
+
+    .logo-text {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo-text span {
+      color: #a8d0ff;
+      font-weight: 400;
+      font-size: 13px;
+      display: block;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .header-nav a:hover {
+      color: #fff;
+      border-bottom-color: #a8d0ff;
+    }
+
+    .header-bar {
+      background: rgba(0,0,0,0.18);
+      padding: 8px 48px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      background: #f5f7fa;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 52px 48px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 8px 40px rgba(0,53,128,0.10), 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e4eaf5;
+      text-align: center;
+    }
+
+    .card-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #003580, #0057b8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .card-icon svg { width: 36px; height: 36px; }
+
+    .card h2 {
+      color: #003580;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #6b7a99;
+      font-size: 14px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-input-wrap {
+      position: relative;
+    }
+
+    .code-input-wrap label {
+      display: block;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #003580;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      text-align: center;
+      border: 2px solid #c8d8f0;
+      border-radius: 10px;
+      outline: none;
+      color: #003580;
+      background: #f0f5ff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .code-input:focus {
+      border-color: #0057b8;
+      box-shadow: 0 0 0 4px rgba(0,87,184,0.12);
+      background: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #003580, #0057b8);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+
+    .message {
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .message.error {
+      background: #fff0f0;
+      color: #cc0000;
+      border: 1px solid #ffcccc;
+    }
+
+    .message.success {
+      background: #f0fff4;
+      color: #006622;
+      border: 1px solid #b2f0c8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #003580;
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 18px 48px;
+      font-size: 12px;
+    }
+
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+     
+      </a>
+    
+    </div>
+    
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 4L28 10V26L18 32L8 26V10L18 4Z" stroke="#fff" stroke-width="2"/>
+          <path d="M18 12V20M18 20L14 16M18 20L22 16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>Получение документа</h2>
+      <p>Введите ваш код доступа для загрузки официального документа с портала MY.GOV</p>
+
+      <div class="input-group">
+        <div class="code-input-wrap">
+          <label>Код доступа</label>
+          <input
+            class="code-input"
+            type="text"
+            id="codeInput"
+            maxlength="8"
+            placeholder="_ _ _ _"
+            autocomplete="off"
+          />
+        </div>
+        <button class="btn" onclick="checkCode()">Получить документ</button>
+      </div>
+
+      <div class="message" id="message"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>MY.GOV</strong> &nbsp;—&nbsp; Единый портал государственных услуг. &copy; 2024
+  </footer>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById('codeInput');
+      const msg   = document.getElementById('message');
+      const code  = input.value.trim();
+
+      // ── ПРАВИЛЬНЫЙ КОД ──────────────────────────────────────────
+      const CORRECT_CODE = "7300";
+      // ─────────────────────────────────────────────────────────────
+
+      if (code === CORRECT_CODE) {
+
+        msg.className = 'message success';
+        msg.textContent = '✔ Код подтверждён. Загрузка начинается…';
+        msg.style.display = 'block';
+
+        // ── ССЫЛКА НА ФАЙЛ ───────────────────────────────────────
+        // Укажите здесь прямую ссылку на ваш файл или путь к нему:
+        //
+        //   Примеры:
+        //     const fileUrl = "https://example.com/documents/my_doc.pdf";
+        //     const fileUrl = "/files/document.docx";
+        //
+        const fileUrl = "/справка.pdf";
+        // ─────────────────────────────────────────────────────────
+
+        // ── ИМЯ ФАЙЛА ПРИ СКАЧИВАНИИ ─────────────────────────────
+        // Как будет называться файл когда пользователь его скачает:
+        const fileName = "document.pdf";
+        // ─────────────────────────────────────────────────────────
+
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.href     = fileUrl;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }, 800);
+
+      } else {
+        msg.className = 'message error';
+        msg.textContent = '✘ Неверный код доступа. Попробуйте снова.';
+        msg.style.display = 'block';
+        input.focus();
+      }
+    }
+
+    // Разрешить только цифры в поле ввода
+    document.getElementById('codeInput').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '');
+    });
+
+    // Нажатие Enter = кнопка
+    document.getElementById('codeInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkCode();
+    });
+  </script>
+
+</body>
+</html>
